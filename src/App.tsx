@@ -1,25 +1,50 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import {
+  Routes,
+  Route,
+  BrowserRouter as Router,
+  HashRouter,
+} from "react-router-dom";
+import Home from "./components/Home/Home";
+import Navbar from "./components/Navbar/Navbar";
+import Rent from "./components/Rent/Rent";
+import Vehicles from "./components/Vehicles/Vehicles";
+import Locations from "./components/Locations/Locations";
+import Contact from "./components/Contact/Contact";
+import Footer from "./components/Footer/Footer";
+import { useState, useEffect } from "react";
 
 function App() {
+  const [currWidth, setCurrWidth] = useState(1);
+
+  window.addEventListener("resize", () => {
+    setCurrWidth(window.innerWidth);
+  });
+
+  useEffect(() => setCurrWidth(window.innerWidth), []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    // <HashRouter>
+    <div className="App App-main">
+      <Navbar />
+      <div
+        className="main-container"
+        style={{
+          zoom: currWidth < 640 ? `${(currWidth * 100) / 640}%` : "100%",
+        }}
+      >
+        <div className="mt-5 mb-5 ml-10 mr-10">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/rent" element={<Rent />} />
+            <Route path="/vehicles" element={<Vehicles />} />
+            <Route path="/locations" element={<Locations />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </div>
+      </div>
+      <Footer />
     </div>
+    // </HashRouter>
   );
 }
 
